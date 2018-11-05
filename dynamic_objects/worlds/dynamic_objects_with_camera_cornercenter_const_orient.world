@@ -247,7 +247,7 @@
       <z_max_distractors>0.64</z_max_distractors>
       <z_min_distractors>0.64</z_min_distractors>
 
-      <z_increment_percentage>0.2</z_increment_percentage>
+      <z_increment_percentage>0.08</z_increment_percentage>
 
       
       <roll_max>0.0</roll_max>
