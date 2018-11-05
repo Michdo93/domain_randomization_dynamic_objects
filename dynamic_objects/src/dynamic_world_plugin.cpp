@@ -69,6 +69,19 @@ public:
       this->z_max = _sdf->Get<double>("z_max");
     if (_sdf->HasElement("z_min"))
       this->z_min = _sdf->Get<double>("z_min");
+      
+    if (_sdf->HasElement("x_max_distractors"))
+      this->x_max_distractors = _sdf->Get<double>("x_max_distractors");
+    if (_sdf->HasElement("x_min_distractors"))
+      this->x_min_distractors = _sdf->Get<double>("x_min_distractors");
+    if (_sdf->HasElement("y_max_distractors"))
+      this->y_max_distractors = _sdf->Get<double>("y_max_distractors");
+    if (_sdf->HasElement("y_min_distractors"))
+      this->y_min_distractors = _sdf->Get<double>("y_min_distractors");
+    if (_sdf->HasElement("z_max_distractors"))
+      this->z_max_distractors = _sdf->Get<double>("z_max_distractors");
+    if (_sdf->HasElement("z_min_distractors"))
+      this->z_min_distractors = _sdf->Get<double>("z_min_distractors");
 
     if (_sdf->HasElement("z_increment_percentage"))
       this->z_increment_percentage = _sdf->Get<double>("z_increment_percentage");
@@ -172,8 +185,11 @@ public:
     // yes if we want it to be active, no if we dont want elements of the scene to change colours and lights
     if (_sdf->HasElement("colour_randomiser_active"))
       this->colour_randomiser_active = _sdf->Get<std::string>("colour_randomiser_active");
-
+      
     
+    if (_sdf->HasElement("model_to_track_name"))
+      this->model_to_track_name = _sdf->Get<std::string>("model_to_track_name");
+
     // Create the node
     this->node = transport::NodePtr(new transport::Node());
     this->node->Init("default");
@@ -586,36 +602,76 @@ public:
     {
         std::string model_name = model->GetName();
 
-        float x_pos_rand = 0.0;
-        float y_pos_rand = 0.0;
-        float z_pos_rand = 0.0;
-        float roll_rand = 0.0;
-        float pitch_rand = 0.0;
-        float yaw_rand = 0.0;
-
+        
+        
         if (model_name != "rgb_cam" && model_name != "demo_table1" && model_name != "ground_plane" && model_name != "fetch")
         {
             ROS_DEBUG("Moving model=%s",model_name.c_str());
-
-            float x_pos_rand = RandomFloat(this->x_min, this->x_max);
             
-            // We generate y values random that follow a beta 0.5 0.5 distribution
-            // to give more oportunities to have the object in the limits of the table.
+            float x_pos_rand;
             float y_pos_rand;
-            if (this->random_distribution_type == "beta_distribution")
+            float z_pos_rand;
+            
+            float roll_rand;
+            float pitch_rand;
+            float yaw_rand;
+
+            float x_min_value;
+            float x_max_value;
+            float y_min_value;
+            float y_max_value;
+            float z_min_value;
+            float z_max_value;
+
+            // We check if its the tracker model or the rest.
+            if (model_name == this->model_to_track_name)
             {
-              y_pos_rand = this->RandomFloatBeta(this->y_min, this->y_max);
+              x_min_value = this->x_min;
+              x_max_value = this->x_max;
+              
+              y_min_value = this->y_min;
+              y_max_value = this->y_max;
+              
+              z_min_value = this->z_min;
+              z_max_value = this->z_max;
+              
+              z_pos_rand = RandomFloat(z_min_value, z_max_value);
+            
             }else
             {
-              ROS_WARN("The Distribution is Not BETA.==%s", this->random_distribution_type.c_str());
-              y_pos_rand = RandomFloat(this->y_min, this->y_max);
+              
+              x_min_value = this->x_min_distractors;
+              x_max_value = this->x_max_distractors;
+              
+              y_min_value = this->y_min_distractors;
+              y_max_value = this->y_max_distractors;
+              
+              z_min_value = this->z_min_distractors;
+              z_max_value = this->z_max_distractors;
+              
+              z_pos_rand = RandomFloat(z_min_value, z_max_value) + models_counter * this->z_min * this->z_increment_percentage;
+            
+              
             }
             
             
-            float z_pos_rand = RandomFloat(this->z_min, this->z_max) + models_counter * this->z_min * this->z_increment_percentage;
-            float roll_rand = RandomFloat(this->roll_min, this->roll_max);
-            float pitch_rand = RandomFloat(this->pitch_min, this->pitch_max);
-            float yaw_rand = RandomFloat(this->yaw_min, this->yaw_max);
+            x_pos_rand = RandomFloat(x_min_value, x_max_value);
+            
+            // We generate y values random that follow a beta 0.5 0.5 distribution
+            // to give more oportunities to have the object in the limits of the table.
+            if (this->random_distribution_type == "beta_distribution")
+            {
+              y_pos_rand = this->RandomFloatBeta(y_min_value, y_max_value);
+            }else
+            {
+              ROS_WARN("The Distribution is Not BETA.==%s", this->random_distribution_type.c_str());
+              y_pos_rand = RandomFloat(y_min_value, y_max_value);
+            }
+            
+            
+            roll_rand = RandomFloat(this->roll_min, this->roll_max);
+            pitch_rand = RandomFloat(this->pitch_min, this->pitch_max);
+            yaw_rand = RandomFloat(this->yaw_min, this->yaw_max);
 
             ROS_DEBUG("POSE-RANDOM[X,Y,Z,Roll,Pitch,Yaw=[%f,%f,%f,%f,%f,%f], model=%s", x_pos_rand,y_pos_rand,z_pos_rand,roll_rand,pitch_rand,yaw_rand,model_name.c_str());
             gazebo::math::Pose initPose(math::Vector3(x_pos_rand, y_pos_rand, z_pos_rand), math::Quaternion(roll_rand, pitch_rand, yaw_rand));
@@ -784,6 +840,14 @@ public:
   double y_min = -1.0;
   double z_max = 1.0;
   double z_min = 0.0;
+  
+  double x_max_distractors = 1.0;
+  double x_min_distractors = -1.0;
+  double y_max_distractors = 1.0;
+  double y_min_distractors = -1.0;
+  double z_max_distractors = 1.0;
+  double z_min_distractors = 0.0;
+
   double z_increment_percentage = 0.01;
 
   double roll_max = 1.0;
@@ -828,6 +892,8 @@ public:
   double beta = 2.0;
   
   std::string colour_randomiser_active = "yes";
+  
+  std::string model_to_track_name = "demo_spam1";
 
   // Reseting Flag
   bool reseting_plugin = false;
