@@ -176,6 +176,16 @@
       <y_min>0.1</y_min>
       <z_max>0.64</z_max>
       <z_min>0.64</z_min>
+      
+      
+      <model_to_track_name>demo_spam1</model_to_track_name>
+      
+      <x_max_distractors>0.5</x_max_distractors>
+      <x_min_distractors>0.3</x_min_distractors>
+      <y_max_distractors>0.5</y_max_distractors>
+      <y_min_distractors>0.1</y_min_distractors>
+      <z_max_distractors>0.64</z_max_distractors>
+      <z_min_distractors>0.64</z_min_distractors>
 
       <z_increment_percentage>0.0</z_increment_percentage>
 
