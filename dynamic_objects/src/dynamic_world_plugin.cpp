@@ -835,55 +835,55 @@ public:
   double update_frequency = 0.2;
   // Range of Random Positions of Object on Table
   double x_max = 1.0;
-  double x_min = -1.0;
+  double x_min = 0.0;
   double y_max = 1.0;
-  double y_min = -1.0;
+  double y_min = 0.0;
   double z_max = 1.0;
   double z_min = 0.0;
   
   double x_max_distractors = 1.0;
-  double x_min_distractors = -1.0;
+  double x_min_distractors = 0.0;
   double y_max_distractors = 1.0;
-  double y_min_distractors = -1.0;
+  double y_min_distractors = 0.0;
   double z_max_distractors = 1.0;
   double z_min_distractors = 0.0;
 
   double z_increment_percentage = 0.01;
 
   double roll_max = 1.0;
-  double roll_min = -1.0;
+  double roll_min = 0.0;
   double pitch_max = 1.0;
-  double pitch_min = -1.0;
+  double pitch_min = 0.0;
   double yaw_max = 1.0;
   double yaw_min = 0.0;
 
 
   double light_x_max = 1.0;
-  double light_x_min = -1.0;
+  double light_x_min = 0.0;
   double light_y_max = 1.0;
-  double light_y_min = -1.0;
+  double light_y_min = 0.0;
   double light_z_max = 1.0;
   double light_z_min = 0.0;
 
   double light_roll_max = 1.0;
-  double light_roll_min = -1.0;
+  double light_roll_min = 0.0;
   double light_pitch_max = 1.0;
-  double light_pitch_min = -1.0;
+  double light_pitch_min = 0.0;
   double light_yaw_max = 1.0;
   double light_yaw_min = 0.0;
 
 
   double cam_x_max = 1.0;
-  double cam_x_min = -1.0;
+  double cam_x_min = 0.0;
   double cam_y_max = 1.0;
-  double cam_y_min = -1.0;
+  double cam_y_min = 0.0;
   double cam_z_max = 1.0;
   double cam_z_min = 0.0;
 
   double cam_roll_max = 1.0;
-  double cam_roll_min = -1.0;
+  double cam_roll_min = 0.0;
   double cam_pitch_max = 1.0;
-  double cam_pitch_min = -1.0;
+  double cam_pitch_min = 0.0;
   double cam_yaw_max = 1.0;
   double cam_yaw_min = 0.0;
   
