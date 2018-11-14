@@ -604,7 +604,7 @@ public:
 
         
         
-        if (model_name != "rgb_cam" && model_name != "demo_table1" && model_name != "ground_plane" && model_name != "fetch")
+        if (model_name != "rgb_cam" && model_name != "demo_table1" && model_name != "ground_plane" && model_name != "fetch" && model_name != "rubbish_bin1")
         {
             ROS_DEBUG("Moving model=%s",model_name.c_str());
             
