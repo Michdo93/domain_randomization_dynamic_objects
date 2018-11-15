@@ -189,6 +189,25 @@ public:
     
     if (_sdf->HasElement("model_to_track_name"))
       this->model_to_track_name = _sdf->Get<std::string>("model_to_track_name");
+      
+    std::string models_to_ignore_list = "";
+    if (_sdf->HasElement("model_to_ignore"))
+      
+      models_to_ignore_list = _sdf->Get<std::string>("model_to_ignore");
+      char delimiter = ',';
+      this->model_to_ignore = this->split(models_to_ignore_list, delimiter);
+      
+      for ( auto &model_name_x : this->model_to_ignore )
+      {
+          ROS_ERROR("model_name_x==%s", model_name_x.c_str());
+      }
+      
+      if (this->check_if_vector_contains_string(this->model_to_ignore,"garbagecollector"))
+      {
+        ROS_ERROR("String Vector Finder Works!");
+      }
+
+    
 
     // Create the node
     this->node = transport::NodePtr(new transport::Node());
@@ -231,6 +250,32 @@ public:
 
 
     ROS_DEBUG("Dynamic World Ready...The Only Thing That Is Constant Is Change - Quote by Heraclitus");
+  }
+  
+  
+  std::vector<std::string> split(const std::string& s, char delimiter)
+  {
+     std::vector<std::string> tokens;
+     std::string token;
+     std::istringstream tokenStream(s);
+     while (std::getline(tokenStream, token, delimiter))
+     {
+        tokens.push_back(token);
+     }
+     return tokens;
+  }
+  
+  
+  bool check_if_vector_contains_string(const std::vector<std::string> vector_obj, const std::string& s)
+  {
+    if (std::find(vector_obj.begin(), vector_obj.end(), s) != vector_obj.end())
+    {
+      return true;
+    }else
+    {
+      return false;
+    }
+     
   }
 
 
@@ -894,6 +939,8 @@ public:
   std::string colour_randomiser_active = "yes";
   
   std::string model_to_track_name = "demo_spam1";
+  
+  std::vector<std::string> model_to_ignore;
 
   // Reseting Flag
   bool reseting_plugin = false;
