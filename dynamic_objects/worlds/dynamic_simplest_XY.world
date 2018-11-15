@@ -186,6 +186,10 @@
       
       <model_to_track_name>demo_spam1</model_to_track_name>
       
+      <model_to_ignore_randcolours>fetch,rgb_cam</model_to_ignore_randcolours>
+      <model_to_ignore_movement>fetch,rgb_cam,demo_table1,ground_plane,rubbish_bin1</model_to_ignore_movement>
+      
+      
       <x_max_distractors>0.5</x_max_distractors>
       <x_min_distractors>0.3</x_min_distractors>
       <y_max_distractors>0.5</y_max_distractors>

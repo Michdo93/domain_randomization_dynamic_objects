@@ -190,21 +190,41 @@ public:
     if (_sdf->HasElement("model_to_track_name"))
       this->model_to_track_name = _sdf->Get<std::string>("model_to_track_name");
       
-    std::string models_to_ignore_list = "";
-    if (_sdf->HasElement("model_to_ignore"))
+    std::string models_to_ignore_colours_list = "";
+    std::string models_to_ignore_movement_list = "";
+    char delimiter = ',';
+    
+    if (_sdf->HasElement("model_to_ignore_randcolours"))
       
-      models_to_ignore_list = _sdf->Get<std::string>("model_to_ignore");
-      char delimiter = ',';
-      this->model_to_ignore = this->split(models_to_ignore_list, delimiter);
+      models_to_ignore_colours_list = _sdf->Get<std::string>("model_to_ignore_randcolours");
+
+      this->model_to_ignore_randcolours = this->split(models_to_ignore_colours_list, delimiter);
       
-      for ( auto &model_name_x : this->model_to_ignore )
+      for ( auto &model_name_x : this->model_to_ignore_randcolours )
       {
-          ROS_ERROR("model_name_x==%s", model_name_x.c_str());
+          ROS_ERROR("Ignore Colours model_name_x==%s", model_name_x.c_str());
       }
       
-      if (this->check_if_vector_contains_string(this->model_to_ignore,"garbagecollector"))
+      if (this->check_if_vector_contains_string(this->model_to_ignore_randcolours,"rgb_cam"))
       {
-        ROS_ERROR("String Vector Finder Works!");
+        ROS_ERROR("Colours String Vector Finder Works!");
+      }
+      
+    
+    if (_sdf->HasElement("model_to_ignore_movement"))
+      
+      models_to_ignore_movement_list = _sdf->Get<std::string>("model_to_ignore_movement");
+      
+      this->model_to_ignore_movement = this->split(models_to_ignore_movement_list, delimiter);
+      
+      for ( auto &model_name_x : this->model_to_ignore_movement )
+      {
+          ROS_ERROR("Ignore MOV model_name_x==%s", model_name_x.c_str());
+      }
+      
+      if (this->check_if_vector_contains_string(this->model_to_ignore_movement,"rgb_cam"))
+      {
+        ROS_ERROR("Movement String Vector Finder Works!");
       }
 
     
@@ -378,9 +398,12 @@ public:
 
         ROS_DEBUG("RGB-RANDOM=[%i,%i,%i,%i], model=%s", new_R,new_G,new_B,new_ALFA, model_name.c_str());
         bool result = false;
-        if (model_name != "rgb_cam" && model_name!="fetch")
+        
+        
+        //if (model_name != "rgb_cam" && model_name!="fetch")
+        if (!this->check_if_vector_contains_string(this->model_to_ignore_randcolours,model_name))
         {
-        result = this->ChangeModelColour(model_name, new_R, new_G, new_B, new_ALFA);
+          result = this->ChangeModelColour(model_name, new_R, new_G, new_B, new_ALFA);
         }
     }
 
@@ -649,7 +672,8 @@ public:
 
         
         
-        if (model_name != "rgb_cam" && model_name != "demo_table1" && model_name != "ground_plane" && model_name != "fetch" && model_name != "rubbish_bin1")
+        //if (model_name != "rgb_cam" && model_name != "demo_table1" && model_name != "ground_plane" && model_name != "fetch" && model_name != "rubbish_bin1")
+        if (!this->check_if_vector_contains_string(this->model_to_ignore_movement,model_name))
         {
             ROS_DEBUG("Moving model=%s",model_name.c_str());
             
@@ -940,7 +964,8 @@ public:
   
   std::string model_to_track_name = "demo_spam1";
   
-  std::vector<std::string> model_to_ignore;
+  std::vector<std::string> model_to_ignore_randcolours;
+  std::vector<std::string> model_to_ignore_movement;
 
   // Reseting Flag
   bool reseting_plugin = false;

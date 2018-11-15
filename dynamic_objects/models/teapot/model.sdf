@@ -18,7 +18,7 @@
           <geometry>
             <mesh>
               <uri>model://teapot/meshes/teapot.stl</uri>
-              <scale>1 1 1</scale>
+              <scale>2 2 2</scale>
             </mesh>
           </geometry>
           <surface>
@@ -42,7 +42,7 @@
           <geometry>
             <mesh>
               <uri>model://teapot/meshes/teapot.stl</uri>
-              <scale>1 1 1</scale>
+              <scale>2 2 2</scale>
             </mesh>
           </geometry>
           <material>

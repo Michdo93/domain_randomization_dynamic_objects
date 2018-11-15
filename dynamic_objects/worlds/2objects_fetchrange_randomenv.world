@@ -10,6 +10,12 @@
       <name>demo_table1</name>
       <pose>0.3 0.3 0.3 0 0 0</pose>
     </include>
+    
+    <include>
+      <uri>model://rubbish_bin</uri>
+      <name>rubbish_bin1</name>
+      <pose>1.0 1.0 0.1 0 0 0</pose>
+    </include>
 
     <include>
       <uri>model://demo_spam</uri>
@@ -178,6 +184,10 @@
       <update_frequency>1.0</update_frequency>
       
       <model_to_track_name>demo_spam1</model_to_track_name>
+      
+      <model_to_ignore_randcolours>fetch,rgb_cam</model_to_ignore_randcolours>
+      <model_to_ignore_movement>fetch,rgb_cam,demo_table1,ground_plane,rubbish_bin1</model_to_ignore_movement>
+      
       
       <x_max>0.5</x_max>
       <x_min>0.3</x_min>

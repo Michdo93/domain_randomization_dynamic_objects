@@ -12,8 +12,8 @@
     </include>
 
     <include>
-      <uri>model://gem</uri>
-      <name>gem1</name>
+      <uri>model://gears</uri>
+      <name>gears1</name>
       <pose>0.2 -0.2 0.7 0 0 0</pose>
     </include>
 
@@ -55,8 +55,8 @@
     </include>
     
     <include>
-      <uri>model://snailshell</uri>
-      <name>toroidknot1</name>
+      <uri>model://demo_sphere</uri>
+      <name>demo_sphere1</name>
       <pose>-0.1 0.0 0.9 0 0 0</pose>
     </include>
     
@@ -65,11 +65,6 @@
       <name>star1</name>
       <pose>-0.1 0.0 0.9 0 0 0</pose>
     </include>
-
-    <include>
-      <uri>model://sun</uri>
-    </include>
-
 
     <light name='user_point_light_0' type='point'>
       <pose frame=''>0.573839 -0.613666 1 0 -0 0</pose>
@@ -120,7 +115,7 @@
 
     <model name='rgb_cam'>
       <static>1</static>
-      <pose frame=''>-0.415121 0.3 1.092078 0 0.6991 0</pose>
+      <pose frame=''>0.5 0.5 0.7 0 1.57 0</pose>
       <link name='rgb_camera'>
         <inertial>
           <mass>0.1</mass>
@@ -162,7 +157,7 @@
         </visual>
         <sensor name="camera" type="camera">
           <camera>
-            <horizontal_fov>1.047</horizontal_fov>
+            <horizontal_fov>1.57</horizontal_fov>
             <image>
               <width>640</width>
               <height>480</height>
@@ -218,23 +213,24 @@
     <plugin name="dynamic_world_plugin" filename="libdynamic_world_plugin.so">
       <update_frequency>1.0</update_frequency>
       
-      <model_to_track_name>teapot1</model_to_track_name>
+      <model_to_track_name>star1</model_to_track_name>
       
-      <model_to_ignore>garbagecollector,rgb_cam</model_to_ignore>
+      <model_to_ignore_randcolours>garbagecollector,rgb_cam</model_to_ignore_randcolours>
+      <model_to_ignore_movement>garbagecollector,rgb_cam,demo_table1,ground_plane,fetch,rubbish_bin1</model_to_ignore_movement>
       
-      <x_max>0.5</x_max>
+      <x_max>0.7</x_max>
       <x_min>0.3</x_min>
-      <y_max>0.5</y_max>
-      <y_min>0.1</y_min>
-      <z_max>0.64</z_max>
-      <z_min>0.64</z_min>
+      <y_max>0.7</y_max>
+      <y_min>0.3</y_min>
+      <z_max>0.05</z_max>
+      <z_min>0.05</z_min>
       
-      <x_max_distractors>0.5</x_max_distractors>
-      <x_min_distractors>0.1</x_min_distractors>
-      <y_max_distractors>0.5</y_max_distractors>
-      <y_min_distractors>0.1</y_min_distractors>
-      <z_max_distractors>0.64</z_max_distractors>
-      <z_min_distractors>0.64</z_min_distractors>
+      <x_max_distractors>1.0</x_max_distractors>
+      <x_min_distractors>0.0</x_min_distractors>
+      <y_max_distractors>1.0</y_max_distractors>
+      <y_min_distractors>0.0</y_min_distractors>
+      <z_max_distractors>0.05</z_max_distractors>
+      <z_min_distractors>0.05</z_min_distractors>
 
       <z_increment_percentage>0.08</z_increment_percentage>
 
@@ -246,10 +242,10 @@
       <yaw_max>0.0</yaw_max>
       <yaw_min>0.0</yaw_min>
 
-      <light_x_max>0.3</light_x_max>
-      <light_x_min>0.3</light_x_min>
-      <light_y_max>0.3</light_y_max>
-      <light_y_min>0.3</light_y_min>
+      <light_x_max>1.0</light_x_max>
+      <light_x_min>0.0</light_x_min>
+      <light_y_max>1.0</light_y_max>
+      <light_y_min>0.0</light_y_min>
       <light_z_max>2.0</light_z_max>
       <light_z_min>2.0</light_z_min>
 
@@ -261,17 +257,17 @@
       <light_yaw_min>0.0</light_yaw_min>
     
 
-      <cam_x_max>-0.215121</cam_x_max>
-      <cam_x_min>-0.215121</cam_x_min>
-      <cam_y_max>0.3</cam_y_max>
-      <cam_y_min>0.3</cam_y_min>
-      <cam_z_max>1.092078</cam_z_max>
-      <cam_z_min>1.092078</cam_z_min>
+      <cam_x_max>0.5</cam_x_max>
+      <cam_x_min>0.5</cam_x_min>
+      <cam_y_max>0.5</cam_y_max>
+      <cam_y_min>0.5</cam_y_min>
+      <cam_z_max>0.7</cam_z_max>
+      <cam_z_min>0.7</cam_z_min>
 
       <cam_roll_max>0.0</cam_roll_max>
       <cam_roll_min>0.0</cam_roll_min>
-      <cam_pitch_max>0.6991</cam_pitch_max>
-      <cam_pitch_min>0.6991</cam_pitch_min>
+      <cam_pitch_max>1.57</cam_pitch_max>
+      <cam_pitch_min>1.57</cam_pitch_min>
       <cam_yaw_max>0.0</cam_yaw_max>
       <cam_yaw_min>0.0</cam_yaw_min>
       
