@@ -211,10 +211,10 @@
       <yaw_max>0.0</yaw_max>
       <yaw_min>0.0</yaw_min>
 
-      <light_x_max>1.0</light_x_max>
-      <light_x_min>0.0</light_x_min>
-      <light_y_max>1.0</light_y_max>
-      <light_y_min>0.0</light_y_min>
+      <light_x_max>2.0</light_x_max>
+      <light_x_min>-2.0</light_x_min>
+      <light_y_max>2.0</light_y_max>
+      <light_y_min>-2.0</light_y_min>
       <light_z_max>2.0</light_z_max>
       <light_z_min>2.0</light_z_min>
 
