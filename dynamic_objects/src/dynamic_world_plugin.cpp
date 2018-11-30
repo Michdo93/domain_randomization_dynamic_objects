@@ -202,12 +202,12 @@ public:
       
       for ( auto &model_name_x : this->model_to_ignore_randcolours )
       {
-          ROS_ERROR("Ignore Colours model_name_x==%s", model_name_x.c_str());
+          ROS_WARN("Ignore Colours model_name_x==%s", model_name_x.c_str());
       }
       
       if (this->check_if_vector_contains_string(this->model_to_ignore_randcolours,"rgb_cam"))
       {
-        ROS_ERROR("Colours String Vector Finder Works!");
+        ROS_WARN("Colours String Vector Finder Works!");
       }
       
     
@@ -219,12 +219,12 @@ public:
       
       for ( auto &model_name_x : this->model_to_ignore_movement )
       {
-          ROS_ERROR("Ignore MOV model_name_x==%s", model_name_x.c_str());
+          ROS_WARN("Ignore MOV model_name_x==%s", model_name_x.c_str());
       }
       
       if (this->check_if_vector_contains_string(this->model_to_ignore_movement,"rgb_cam"))
       {
-        ROS_ERROR("Movement String Vector Finder Works!");
+        ROS_INFO("Movement String Vector Finder Works!");
       }
 
     
@@ -302,7 +302,7 @@ public:
   void Reset()
   {
     this->reseting_plugin = true;
-    ROS_ERROR("Reseted the simulation world, we Restart the time clock");
+    ROS_INFO("Reseted the simulation world, we Restart the time clock");
     // Update Time Init
     this->old_secs = 0.0;
     double new_secs = 0.0;
@@ -311,10 +311,10 @@ public:
     while (delta < 0.0)
     {
       // We change Direction
-      ROS_ERROR("Waiting until Clock is reseted and delta is not negative > Update delta=%f, new_secs=%f", delta,  new_secs);
+      ROS_INFO("Waiting until Clock is reseted and delta is not negative > Update delta=%f, new_secs=%f", delta,  new_secs);
       new_secs = this->world->GetSimTime().Float();
       delta = new_secs - this->old_secs;
-      ROS_ERROR("Updated until Clock is reseted > Update delta=%f, new_secs=%f", delta,  new_secs);
+      ROS_INFO("Updated until Clock is reseted > Update delta=%f, new_secs=%f", delta,  new_secs);
 
     }
 
@@ -330,7 +330,7 @@ public:
 
     if (this->reseting_plugin)
     {
-        ROS_ERROR("Reseting in Process, please wait...");
+        ROS_WARN("Reseting in Process, please wait...");
     }else
     {
         // TODO: Check what is necessary now here
