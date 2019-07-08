@@ -764,6 +764,16 @@ public:
     return a + r;
   }
 
+  float UnNormaliseFloat(float x_normalised, float x_norm_min,
+                         float x_norm_max) {
+    float x_unnormalised;
+    ROS_DEBUG("x_normalised=[%f]", x_normalised);
+    ROS_DEBUG("x_norm_min x_norm_max=[%f,%f]", x_norm_min, x_norm_max);
+    x_unnormalised = (x_normalised - (x_norm_min / (x_norm_max - x_norm_min))) *
+                     (x_norm_max - x_norm_min);
+    return x_unnormalised;
+  }
+
   float RandomFloatBeta(float a, float b) {
     // https://www.boost.org/doc/libs/1_49_0/libs/math/doc/sf_and_dist/html/math_toolkit/dist/dist_ref/dists/beta_dist.html
     // https://en.wikipedia.org/wiki/Bayesian_inference
@@ -775,59 +785,55 @@ public:
     float ax;
     float bx;
 
-    ROS_WARN("A B [%f,%f]", a, b);
+    ROS_DEBUG("A B [%f,%f]", a, b);
     if (a > 0.0f && b > 0.0f) {
       // We dont change anything
-      ROS_WARN("a > 0.0f && b > 0.0f");
+      ROS_DEBUG("a > 0.0f && b > 0.0f");
       ax = abs(a);
       bx = abs(b);
       case_id = 0;
-      ROS_WARN("IN AX Bx=[%f,%f]", ax, bx);
+      ROS_DEBUG("IN AX Bx=[%f,%f]", ax, bx);
     } else if (a < 0.0f && b < 0.0f) {
-      ROS_WARN("a < 0.0f && b < 0.0f");
+      ROS_DEBUG("a < 0.0f && b < 0.0f");
       ax = abs(a);
       bx = abs(b);
       case_id = 1;
-      ROS_WARN("IN AX Bx=[%f,%f]", ax, bx);
+      ROS_DEBUG("IN AX Bx=[%f,%f]", ax, bx);
     } else if (a < 0.0f && b > 0.0f) {
-      ROS_WARN("a < 0.0f && b > 0.0f");
+      ROS_DEBUG("a < 0.0f && b > 0.0f");
       delta = b - a;
       ax = a + delta;
       bx = b + delta;
       case_id = 2;
-      ROS_WARN("IN AX Bx=[%f,%f]", ax, bx);
+      ROS_DEBUG("IN AX Bx=[%f,%f]", ax, bx);
     } else {
       ROS_ERROR("The Y Ranges are wrong=[%f,%f]", a, b);
       ax = 0.0f;
       bx = 0.0f;
-      ROS_WARN("IN AX Bx=[%f,%f]", ax, bx);
+      ROS_DEBUG("IN AX Bx=[%f,%f]", ax, bx);
     }
 
     // Here we test random poses with Beta-distribution
-    // quantile needs a positiove RandomFloat. Thats why the if clauses before.
-    ROS_WARN("AX Bx=[%f,%f]", ax, bx);
-    float randFromUnif = RandomFloat(ax, bx);
-    ROS_WARN("randFromUnif=[%f]", randFromUnif);
+    // quantile needs a positiove RandomFloat. Thats why the if clauses
+    // before.
+    float ax_norm = 0.0;
+    float bx_norm = 1.0;
+    ROS_DEBUG("AX Bx=[%f,%f]", ax, bx);
+    ROS_DEBUG("AX-NORM Bx-NORM=[%f,%f]", ax_norm, bx_norm);
+    float randFromUnif = RandomFloat(ax_norm, bx_norm);
+    ROS_DEBUG("randFromUnif=[%f]", randFromUnif);
     // parameters and the random value on (0,1) you drew
 
     boost::math::beta_distribution<> dist(this->alpha, this->beta);
     // Linear interpolation quantile.
     float randFromDist = quantile(dist, randFromUnif);
-    ROS_WARN("BETA RAND VALUE=%f....", randFromDist);
+    ROS_DEBUG("BETA RAND VALUE=%f....", randFromDist);
 
-    float randFromDist_corrected;
-    if (case_id == 0) {
-      // We dont change anything
-      randFromDist_corrected = randFromDist;
-    } else if (case_id == 1) {
-      randFromDist_corrected = -1.0 * randFromDist;
-    } else if (case_id == 2) {
-      randFromDist_corrected = randFromDist - delta;
-    } else {
-      ROS_ERROR("The Y Ranges are wrong=[%f,%f]", a, b);
-    }
+    // Now we unnormalise that value into the ax and bx limits
+    float randFromDist_unnorm = UnNormaliseFloat(randFromDist, ax, bx);
+    ROS_DEBUG("BETA RAND VALUE UNORM=%f....", randFromDist_unnorm);
 
-    return randFromDist_corrected;
+    return randFromDist_unnorm;
   }
 
   bool ServiceCallback(std_srvs::Empty::Request &req,
