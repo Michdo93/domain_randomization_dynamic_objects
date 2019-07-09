@@ -41,7 +41,7 @@
       <uri>model://ground_plane</uri>
     </include>
 
-    <!-- A table -->
+     <!-- A table -->
     <include>
       <uri>model://table_0m8</uri>
       <name>table1</name>
