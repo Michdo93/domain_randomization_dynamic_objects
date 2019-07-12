@@ -48,12 +48,52 @@
       <pose>0.8 0 0 0 0 0</pose>
     </include>
 
-    <!-- Objects-->
+    <!-- Objects
     <include>
       <uri>model://coffe_mug</uri>
       <name>coffe_mug1</name>
       <pose>0.55 0 1.8 0 0 0</pose>
     </include>
+
+
+    <include>
+      <uri>model://saucer</uri>
+      <name>saucer</name>
+      <pose>0.85 0.30 1.8 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://coffe_cup_with_saucer</uri>
+      <name>coffe_cup_with_saucer</name>
+      <pose>0.95 0 1.8 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://laptop</uri>
+      <name>laptop</name>
+      <pose>0.70 -1.70 1.8 0 0 0</pose>
+    </include>
+
+-->
+    <include>
+      <uri>model://cup_cake</uri>
+      <name>cup_cake</name>
+      <pose>0.55 0 0.84 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://coffee_spoon</uri>
+      <name>coffee_spoon1</name>
+      <pose>0.65 0 0.84 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://fork</uri>
+      <name>fork1</name>
+      <pose>0.75 0 0.84 0 0 0</pose>
+    </include>
+
+
 
     <gui fullscreen="0">
       <camera name="user_camera">
