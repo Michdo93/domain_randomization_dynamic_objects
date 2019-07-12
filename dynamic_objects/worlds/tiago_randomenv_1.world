@@ -87,8 +87,8 @@
 
       <x_max>0.81</x_max>
       <x_min>0.4</x_min>
-      <y_max>0.347940741041</y_max>
-      <y_min>-0.364710420825</y_min>
+      <y_max>0.20</y_max>
+      <y_min>-0.20</y_min>
       <z_max>0.9</z_max>
       <z_min>1.0</z_min>
 
