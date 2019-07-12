@@ -78,7 +78,19 @@
     <include>
       <uri>model://cup_cake</uri>
       <name>cup_cake</name>
-      <pose>0.55 0 1.9 0 0 0</pose>
+      <pose>0.55 0 0.84 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://coffee_spoon</uri>
+      <name>coffee_spoon1</name>
+      <pose>0.65 0 0.84 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://fork</uri>
+      <name>fork1</name>
+      <pose>0.75 0 0.84 0 0 0</pose>
     </include>
 
 
