@@ -17,7 +17,7 @@
         <collision name='collision'>
           <geometry>
             <mesh>
-              <uri>model://saucer/meshes/saucer.stl</uri>
+              <uri>model://saucer/meshes/saucer_collision_v2.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
@@ -41,7 +41,7 @@
         <visual name='visual'>
           <geometry>
             <mesh>
-              <uri>model://saucer/meshes/saucer.stl</uri>
+              <uri>model://saucer/meshes/saucer_v2.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
