@@ -4,7 +4,8 @@
       <static>0</static>
       <link name='link'>
         <inertial>
-          <pose>0.000000 0.000000 0.05229 0.000000 0.000000 0.000000</pose>
+          <!-- Set to have displaced inertia to improve stability when falling-->
+          <pose>0.000000 0.000000 0.0 0.000000 0.000000 0.000000</pose>
           <mass>0.243</mass>
           <inertia>
             <ixx>0.0003000748275</ixx>
