@@ -19,7 +19,7 @@
         <collision name='collision'>
           <geometry>
             <mesh>
-              <uri>model://coffee_cup/meshes/coffee_cup_v2.stl</uri>
+              <uri>model://coffee_cup/meshes/coffee_cup_v2_collision.stl</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
