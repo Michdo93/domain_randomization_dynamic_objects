@@ -43,9 +43,9 @@
 
      <!-- A table -->
     <include>
-      <uri>model://table_0m8</uri>
+      <uri>model://table_2m</uri>
       <name>table1</name>
-      <pose>0.8 0 0 0 0 0</pose>
+      <pose>1.45267 0 0 0 0 3.14</pose>
     </include>
 
     <!-- Objects -->
@@ -64,13 +64,13 @@
 
     <include>
       <uri>model://saucer</uri>
-      <name>saucer</name>
+      <name>saucer1</name>
       <pose>0.725436755984 0.0774224373658 0.84 0 0 0</pose>
     </include>
 
     <include>
       <uri>model://coffe_cup_with_saucer</uri>
-      <name>coffe_cup_with_saucer</name>
+      <name>coffe_cup_with_saucer1</name>
       <pose>0.819465881623 -0.306091246488 0.84 0 0 0</pose>
     </include>
 
@@ -82,7 +82,7 @@
 
     <include>
       <uri>model://cup_cake</uri>
-      <name>cup_cake</name>
+      <name>cup_cake1</name>
       <pose>1.21234958478 -0.337946661567 0.84 0 0 0</pose>
     </include>
 

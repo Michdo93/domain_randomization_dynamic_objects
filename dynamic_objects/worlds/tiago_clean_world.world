@@ -43,9 +43,9 @@
 
      <!-- A table -->
     <include>
-      <uri>model://table_0m8</uri>
+      <uri>model://table_2m</uri>
       <name>table1</name>
-      <pose>0.8 0 0 0 0 0</pose>
+      <pose>0.9 0 0 0 0 0</pose>
     </include>
 
     <!-- Objects -->
