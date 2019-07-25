@@ -5,7 +5,7 @@
   <arg name="headless" default="false"/>
   <arg name="pause" default="false"/>
   <arg name="verbose" default="true"/>
-  <arg name="world_file" default="$(find dynamic_objects)/worlds/tiago_clean_world.world"/>
+  <arg name="world_file" default="$(find dynamic_objects)/worlds/tiago_randomenv_real_simple.world"/>
 
   <include file="$(find simulation_gazebo)/launch/main.launch">
     <arg name="world_file" value="$(arg world_file)"/>
