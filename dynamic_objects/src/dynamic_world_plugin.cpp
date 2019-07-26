@@ -1005,6 +1005,7 @@ public:
 
     this->RandomiseWorldModels();
     this->RandomiseWorldLights();
+    this->WaitUntilTrackModelInPose();
   }
 
   /// \brief ROS helper function that processes messages
