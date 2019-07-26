@@ -23,6 +23,9 @@
 #include "gazebo/math/Quaternion.hh"
 #include "gazebo/math/Vector3.hh"
 
+#include "std_msgs/Empty.h"
+#include <thread>
+
 //#include <boost/random/beta_distribution.hpp>
 //#include <boost/random/mersenne_twister.hpp>
 
@@ -48,6 +51,8 @@ public:
 
     // Seed srand
     srand(time(0));
+    // We Init Counter
+    this->dynamic_counter = 0;
 
     this->world = _world;
     GZ_ASSERT(this->world != NULL, "Got NULL world pointer!");
@@ -263,6 +268,22 @@ public:
     callback_queue_thread_ = boost::thread(
         boost::bind(&DynamicWorldPlugin::CallbackQueueThread, this));
 
+
+    // Alternative Call of dynamic change via topic for faster performance
+    // Create a topic name
+    std::string dynamic_world_topicName = "/dynamic_world_topic";
+    ros::SubscribeOptions so =
+    ros::SubscribeOptions::create<std_msgs::Empty>(
+        dynamic_world_topicName,
+        1,
+        boost::bind(&DynamicWorldPlugin::OnRosMsg, this, _1),
+        ros::VoidPtr(), &this->rosQueue);
+    this->rosSub = this->rosNode->subscribe(so);
+
+    // Spin up the queue helper thread.
+    this->rosQueueThread =
+    std::thread(std::bind(&DynamicWorldPlugin::QueueThread, this));
+
     ROS_DEBUG("Dynamic World Ready...The Only Thing That Is Constant Is Change "
               "- Quote by Heraclitus");
   }
@@ -333,6 +354,7 @@ public:
       }
     }
   }
+
 
   void WaitForseconds(float seconds_to_wait) {
     unsigned int microseconds;
@@ -845,7 +867,8 @@ public:
   bool ServiceCallback(std_srvs::Empty::Request &req,
                        std_srvs::Empty::Response &res) {
     boost::mutex::scoped_lock scoped_lock(lock);
-    ROS_WARN("You Called The service!");
+    this->dynamic_counter += 1;
+    ROS_WARN("You Called The service! Count=%i", this->dynamic_counter);
 
     this->RandomiseWorldModels();
     this->RandomiseWorldLights();
@@ -858,6 +881,25 @@ public:
 
     while (this->rosNode->ok()) {
       this->callback_queue_.callAvailable(ros::WallDuration(timeout));
+    }
+  }
+
+  void OnRosMsg(const std_msgs::EmptyConstPtr &_msg)
+  {
+    this->dynamic_counter += 1;
+    ROS_WARN("You Called The topic! Count=%i", this->dynamic_counter);
+
+    this->RandomiseWorldModels();
+    this->RandomiseWorldLights();
+  }
+
+  /// \brief ROS helper function that processes messages
+  void QueueThread()
+  {
+    static const double timeout = 0.01;
+    while (this->rosNode->ok())
+    {
+      this->rosQueue.callAvailable(ros::WallDuration(timeout));
     }
   }
 
@@ -952,6 +994,9 @@ private:
   // Reseting Flag
   bool reseting_plugin = false;
 
+  // Dynamic Call counter
+  int dynamic_counter;
+
   /// \brief A node used for transport
 private:
   transport::NodePtr node;
@@ -979,6 +1024,12 @@ private:
   std::string serviceName;
   /// \brief A mutex to lock access to fields that are used in message callbacks
   boost::mutex lock;
+private:
+    /// \brief A ROS callbackqueue that helps process messages
+    ros::CallbackQueue rosQueue;
+    std::thread rosQueueThread;
+    /// \brief A ROS subscriber
+    ros::Subscriber rosSub;
 };
 GZ_REGISTER_WORLD_PLUGIN(DynamicWorldPlugin)
 } // namespace gazebo

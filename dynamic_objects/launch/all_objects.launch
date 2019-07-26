@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+  <arg name="debug" default="false"/>
+  <arg name="gui" default="true"/>
+  <arg name="headless" default="false"/>
+  <arg name="pause" default="false"/>
+  <arg name="verbose" default="true"/>
+  <arg name="world_file" default="$(find dynamic_objects)/worlds/tiago_randomenv_real.world"/>
+
+  <include file="$(find simulation_gazebo)/launch/main.launch">
+    <arg name="world_file" value="$(arg world_file)"/>
+    <arg name="debug" value="$(arg debug)" />
+    <arg name="gui" value="$(arg gui)" />
+    <arg name="pause" value="$(arg pause)"/>
+    <arg name="headless" value="$(arg headless)"/>
+    <arg name="verbose" value="$(arg verbose)"/>
+  </include>
+
+</launch>
