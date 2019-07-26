@@ -125,6 +125,8 @@
 
     <!-- reference to your plugin -->
     <plugin name="dynamic_world_plugin" filename="libdynamic_world_plugin.so">
+
+      <log_level>WARN</log_level>
       <update_frequency>1.0</update_frequency>
 
       <model_to_track_name>coffee_cup1</model_to_track_name>

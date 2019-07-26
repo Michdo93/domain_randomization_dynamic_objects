@@ -7,11 +7,24 @@ add_definitions(-std=c++11)
 # Load catkin and all dependencies required for this package
 find_package(catkin REQUIRED COMPONENTS 
   roscpp 
-  gazebo_ros 
+  gazebo_ros
+  geometry_msgs
+  message_generation
 )
 
 # Depend on system install of Gazebo
 find_package(gazebo REQUIRED)
+
+add_service_files(
+  FILES
+  DynamicObjects.srv
+)
+
+generate_messages(
+  DEPENDENCIES
+  std_msgs
+  geometry_msgs
+)
 
 link_directories(${GAZEBO_LIBRARY_DIRS})
 include_directories(${Boost_INCLUDE_DIR} ${catkin_INCLUDE_DIRS} ${GAZEBO_INCLUDE_DIRS})
