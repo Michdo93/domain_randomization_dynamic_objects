@@ -11,6 +11,7 @@
 #include <gazebo/transport/Publisher.hh>
 #include <gazebo/transport/transport.hh>
 #include <unistd.h>
+#include <ctime>
 
 #include "ros/callback_queue.h"
 #include "ros/subscribe_options.h"
@@ -27,6 +28,8 @@
 
 #include <boost/math/distributions.hpp>
 
+using std::srand;
+
 namespace gazebo {
 class DynamicWorldPlugin : public WorldPlugin {
 public:
@@ -42,6 +45,9 @@ public:
              "the gazebo_ros package)");
       return;
     }
+
+    // Seed srand
+    srand(time(0));
 
     this->world = _world;
     GZ_ASSERT(this->world != NULL, "Got NULL world pointer!");
