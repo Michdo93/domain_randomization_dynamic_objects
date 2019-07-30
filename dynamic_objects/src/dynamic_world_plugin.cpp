@@ -1,6 +1,6 @@
 #include <gazebo/common/Plugin.hh>
-#include <ros/ros.h>
 #include <ros/console.h>
+#include <ros/ros.h>
 #include <stdlib.h>
 
 #include <gazebo/physics/Link.hh>
@@ -10,15 +10,15 @@
 
 #include "gazebo/msgs/msgs.hh"
 #include "gazebo/transport/TransportTypes.hh"
+#include <ctime>
 #include <gazebo/transport/Publisher.hh>
 #include <gazebo/transport/transport.hh>
 #include <unistd.h>
-#include <ctime>
 
+#include "geometry_msgs/Pose.h"
 #include "ros/callback_queue.h"
 #include "ros/subscribe_options.h"
 #include "std_msgs/Float32.h"
-#include "geometry_msgs/Pose.h"
 #include <boost/thread/mutex.hpp>
 #include <std_srvs/Empty.h>
 
@@ -28,8 +28,6 @@
 
 #include "std_msgs/Empty.h"
 #include <thread>
-
-#include "dynamic_objects/DynamicObjects.h"
 
 //#include <boost/random/beta_distribution.hpp>
 //#include <boost/random/mersenne_twister.hpp>
@@ -58,20 +56,18 @@ public:
 
     // Check if Config Elements exist, otherwise they will have default value
     if (_sdf->HasElement("log_level")) {
-      this->log_level =
-          _sdf->Get<std::string>("log_level");
+      this->log_level = _sdf->Get<std::string>("log_level");
     } else {
       this->log_level = "WARN";
     }
 
-    if (this->log_level == "DEBUG"){
-        if( ros::console::set_logger_level(ROSCONSOLE_DEFAULT_NAME, ros::console::levels::Debug) ) {
+    if (this->log_level == "DEBUG") {
+      if (ros::console::set_logger_level(ROSCONSOLE_DEFAULT_NAME,
+                                         ros::console::levels::Debug)) {
         ros::console::notifyLoggerLevelsChanged();
-        }
-    }else{
-
+      }
+    } else {
     }
-
 
     // Seed srand
     srand(time(0));
@@ -294,21 +290,18 @@ public:
     callback_queue_thread_ = boost::thread(
         boost::bind(&DynamicWorldPlugin::CallbackQueueThread, this));
 
-
     // Alternative Call of dynamic change via topic for faster performance
     // Create a topic name
     std::string dynamic_world_topicName = "/dynamic_world_topic";
-    ros::SubscribeOptions so =
-    ros::SubscribeOptions::create<std_msgs::Empty>(
-        dynamic_world_topicName,
-        1,
-        boost::bind(&DynamicWorldPlugin::OnRosMsg, this, _1),
-        ros::VoidPtr(), &this->rosQueue);
+    ros::SubscribeOptions so = ros::SubscribeOptions::create<std_msgs::Empty>(
+        dynamic_world_topicName, 1,
+        boost::bind(&DynamicWorldPlugin::OnRosMsg, this, _1), ros::VoidPtr(),
+        &this->rosQueue);
     this->rosSub = this->rosNode->subscribe(so);
 
     // Spin up the queue helper thread.
     this->rosQueueThread =
-    std::thread(std::bind(&DynamicWorldPlugin::QueueThread, this));
+        std::thread(std::bind(&DynamicWorldPlugin::QueueThread, this));
 
     ROS_DEBUG("Dynamic World Ready...The Only Thing That Is Constant Is Change "
               "- Quote by Heraclitus");
@@ -380,7 +373,6 @@ public:
       }
     }
   }
-
 
   void WaitForseconds(float seconds_to_wait) {
     unsigned int microseconds;
@@ -641,17 +633,16 @@ public:
     return true;
   }
 
-
-  void InitTrackModelNextPose(){
-    this->track_model_new_pose.pose.position.x = 0.0f;
-    this->track_model_new_pose.pose.position.y = 0.0f;
-    this->track_model_new_pose.pose.position.z = 0.0f;
+  void InitTrackModelNextPose() {
+    this->track_model_new_pose.position.x = 0.0f;
+    this->track_model_new_pose.position.y = 0.0f;
+    this->track_model_new_pose.position.z = 0.0f;
   }
 
   void MoveModels() {
 
     int models_counter = 0;
-    //model_to_track = NULL;
+    // model_to_track = NULL;
     this->InitTrackModelNextPose();
 
     for (auto model : this->world->GetModels()) {
@@ -739,23 +730,26 @@ public:
         model->SetWorldPose(initPose);
 
         // We save the new pose to be returned of tracked model
-        if (model_is_model_to_track){
-            this->track_model_new_pose.pose.position.x = x_pos_rand;
-            this->track_model_new_pose.pose.position.y = y_pos_rand;
-            this->track_model_new_pose.pose.position.z = z_pos_rand;
-            // TODO: Implement with orientation also when its needed
-            /*
-            auto track_quaternion = math::Quaternion(roll_rand, pitch_rand, yaw_rand);
-            this->track_model_new_pose.pose.quaternion.x = track_quaternion.x;
-            this->track_model_new_pose.pose.quaternion.y = track_quaternion.y;
-            this->track_model_new_pose.pose.quaternion.z = track_quaternion.z;
-            this->track_model_new_pose.pose.quaternion.w = track_quaternion.w;
-            */
-            ROS_WARN("Tracked model=[%f,%f,%f]", this->track_model_new_pose.pose.position.x, this->track_model_new_pose.pose.position.y, this->track_model_new_pose.pose.position.z);
-            this->model_to_track = model;
-            model_is_model_to_track = false;
+        if (model_is_model_to_track) {
+          this->track_model_new_pose.position.x = x_pos_rand;
+          this->track_model_new_pose.position.y = y_pos_rand;
+          this->track_model_new_pose.position.z = z_pos_rand;
+          // TODO: Implement with orientation also when its needed
+          /*
+          auto track_quaternion = math::Quaternion(roll_rand, pitch_rand,
+          yaw_rand); this->track_model_new_pose.quaternion.x =
+          track_quaternion.x; this->track_model_new_pose.quaternion.y =
+          track_quaternion.y; this->track_model_new_pose.quaternion.z =
+          track_quaternion.z; this->track_model_new_pose.quaternion.w =
+          track_quaternion.w;
+          */
+          ROS_WARN("Tracked model=[%f,%f,%f]",
+                   this->track_model_new_pose.position.x,
+                   this->track_model_new_pose.position.y,
+                   this->track_model_new_pose.position.z);
+          this->model_to_track = model;
+          model_is_model_to_track = false;
         }
-
 
         ROS_DEBUG("Moving model=%s....END", model_name.c_str());
 
@@ -924,7 +918,6 @@ public:
     return randFromDist_unnorm;
   }
 
-
   bool ServiceCallback(std_srvs::Empty::Request &req,
                        std_srvs::Empty::Response &res) {
     boost::mutex::scoped_lock scoped_lock(lock);
@@ -938,56 +931,56 @@ public:
     return true;
   }
 
-  void WaitUntilTrackModelInPose(){
+  void WaitUntilTrackModelInPose() {
 
     float init_time = this->world->GetSimTime().Float();
     bool model_not_in_position = true;
     if (this->model_to_track) {
 
-        double new_secs = this->world->GetSimTime().Float();
-        double delta = new_secs - init_time;
+      double new_secs = this->world->GetSimTime().Float();
+      double delta = new_secs - init_time;
 
-        double max_delta = 1.0;
-        double max_error = 0.01;
-        int model_not_in_position_int = 0;
+      double max_delta = 1.0;
+      double max_error = 0.01;
+      int model_not_in_position_int = 0;
 
-        ROS_WARN("Delta=%f, MAxDelta=%f, model_not_in_position=%i", delta, max_delta, model_not_in_position_int);
-        while (delta < max_delta && model_not_in_position) {
+      ROS_WARN("Delta=%f, MAxDelta=%f, model_not_in_position=%i", delta,
+               max_delta, model_not_in_position_int);
+      while (delta < max_delta && model_not_in_position) {
 
-            float current_x = this->model_to_track->GetWorldPose().pos.x;
-            float current_y = this->model_to_track->GetWorldPose().pos.y;
-            float delta_x = abs(this->track_model_new_pose.pose.position.x - current_x);
-            float delta_y = abs(this->track_model_new_pose.pose.position.y - current_y);
-            bool x_ok = delta_x <= max_error;
-            bool y_ok = delta_y <= max_error;
-            model_not_in_position = !(x_ok && y_ok);
+        float current_x = this->model_to_track->GetWorldPose().pos.x;
+        float current_y = this->model_to_track->GetWorldPose().pos.y;
+        float delta_x = abs(this->track_model_new_pose.position.x - current_x);
+        float delta_y = abs(this->track_model_new_pose.position.y - current_y);
+        bool x_ok = delta_x <= max_error;
+        bool y_ok = delta_y <= max_error;
+        model_not_in_position = !(x_ok && y_ok);
 
-
-            if (!model_not_in_position){
-                model_not_in_position_int = 1;
-            }
-
-            ROS_WARN("Delta=%f, MaxDelta=%f", delta, max_delta);
-            ROS_WARN("delta_x=%f, delta_y=%f, model_not_in_position=%i", delta_x, delta_y, model_not_in_position_int);
-            this->WaitForseconds(0.001);
-            new_secs = this->world->GetSimTime().Float();
-            delta = new_secs - init_time;
+        if (!model_not_in_position) {
+          model_not_in_position_int = 1;
         }
 
-        if (delta >= max_delta){
-            ROS_ERROR("Exceded WaitUntilTrackModelInPose max time of %f", max_delta);
-        }else{
-            if (model_not_in_position){
-                ROS_ERROR("Model NOT in Position");
-            }else{
-                ROS_WARN("Model ARRIVED TO Position");
-            }
+        ROS_WARN("Delta=%f, MaxDelta=%f", delta, max_delta);
+        ROS_WARN("delta_x=%f, delta_y=%f, model_not_in_position=%i", delta_x,
+                 delta_y, model_not_in_position_int);
+        this->WaitForseconds(0.001);
+        new_secs = this->world->GetSimTime().Float();
+        delta = new_secs - init_time;
+      }
+
+      if (delta >= max_delta) {
+        ROS_ERROR("Exceded WaitUntilTrackModelInPose max time of %f",
+                  max_delta);
+      } else {
+        if (model_not_in_position) {
+          ROS_ERROR("Model NOT in Position");
+        } else {
+          ROS_WARN("Model ARRIVED TO Position");
         }
-    }else{
-        ROS_ERROR("Model To TRack NOT FOUND!");
+      }
+    } else {
+      ROS_ERROR("Model To TRack NOT FOUND!");
     }
-
-
   }
 
   void CallbackQueueThread() {
@@ -998,8 +991,7 @@ public:
     }
   }
 
-  void OnRosMsg(const std_msgs::EmptyConstPtr &_msg)
-  {
+  void OnRosMsg(const std_msgs::EmptyConstPtr &_msg) {
     this->dynamic_counter += 1;
     ROS_WARN("You Called The topic! Count=%i", this->dynamic_counter);
 
@@ -1009,11 +1001,9 @@ public:
   }
 
   /// \brief ROS helper function that processes messages
-  void QueueThread()
-  {
+  void QueueThread() {
     static const double timeout = 0.01;
-    while (this->rosNode->ok())
-    {
+    while (this->rosNode->ok()) {
       this->rosQueue.callAvailable(ros::WallDuration(timeout));
     }
   }
@@ -1141,16 +1131,17 @@ private:
   std::string serviceName;
   /// \brief A mutex to lock access to fields that are used in message callbacks
   boost::mutex lock;
-private:
-    /// \brief A ROS callbackqueue that helps process messages
-    ros::CallbackQueue rosQueue;
-    std::thread rosQueueThread;
-    /// \brief A ROS subscriber
-    ros::Subscriber rosSub;
 
-    // Track Model Next Position
-    dynamic_objects::DynamicObjects::Response track_model_new_pose;
-    gazebo::physics::ModelPtr model_to_track;
+private:
+  /// \brief A ROS callbackqueue that helps process messages
+  ros::CallbackQueue rosQueue;
+  std::thread rosQueueThread;
+  /// \brief A ROS subscriber
+  ros::Subscriber rosSub;
+
+  // Track Model Next Position
+  geometry_msgs::Pose track_model_new_pose;
+  gazebo::physics::ModelPtr model_to_track;
 };
 GZ_REGISTER_WORLD_PLUGIN(DynamicWorldPlugin)
 } // namespace gazebo
