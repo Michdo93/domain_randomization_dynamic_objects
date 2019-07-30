@@ -5,8 +5,8 @@ project(dynamic_objects)
 add_definitions(-std=c++11)
 
 # Load catkin and all dependencies required for this package
-find_package(catkin REQUIRED COMPONENTS 
-  roscpp 
+find_package(catkin REQUIRED COMPONENTS
+  roscpp
   gazebo_ros
   geometry_msgs
   message_generation
@@ -40,7 +40,7 @@ target_link_libraries(dynamic_world_plugin ${catkin_LIBRARIES} ${GAZEBO_LIBRARIE
 
 
 catkin_package(
-  DEPENDS 
-    roscpp 
-    gazebo_ros 
+  DEPENDS
+    roscpp
+    gazebo_ros
 )
