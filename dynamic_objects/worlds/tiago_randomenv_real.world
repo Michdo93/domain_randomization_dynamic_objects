@@ -1,6 +1,9 @@
 <?xml version="1.0" ?>
 <sdf version="1.4">
   <world name="default">
+    <scene>
+        <shadows>1</shadows>
+    </scene>
 
     <physics type="ode">
       <gravity>0 0 -9.81</gravity>
@@ -24,6 +27,20 @@
     <light type="directional" name="light1">
       <cast_shadows>true</cast_shadows>
       <pose>-2 0 4 0 0 0</pose>
+      <diffuse>1.0 1.0 1.0 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation>
+        <range>20</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>0.2 0.0 -1.0</direction>
+    </light>
+
+    <light type="directional" name="light2">
+      <cast_shadows>true</cast_shadows>
+      <pose>2 0 4 0 0 0</pose>
       <diffuse>1.0 1.0 1.0 1</diffuse>
       <specular>0.1 0.1 0.1 1</specular>
       <attenuation>
@@ -108,6 +125,8 @@
 
     <!-- reference to your plugin -->
     <plugin name="dynamic_world_plugin" filename="libdynamic_world_plugin.so">
+
+      <log_level>WARN</log_level>
       <update_frequency>1.0</update_frequency>
 
       <model_to_track_name>coffee_cup1</model_to_track_name>
@@ -115,21 +134,21 @@
       <model_to_ignore_randcolours>tiago_steel</model_to_ignore_randcolours>
       <model_to_ignore_movement>tiago_steel,ground_plane,table1,laptop1</model_to_ignore_movement>
 
-      <x_max>0.81</x_max>
-      <x_min>0.4</x_min>
-      <y_max>0.20</y_max>
-      <y_min>-0.20</y_min>
-      <z_max>0.95</z_max>
-      <z_min>0.85</z_min>
+      <x_max>0.829</x_max>
+      <x_min>0.53</x_min>
+      <y_max>0.24</y_max>
+      <y_min>-0.24</y_min>
+      <z_max>0.76</z_max>
+      <z_min>0.76</z_min>
 
-      <x_max_distractors>1.26</x_max_distractors>
-      <x_min_distractors>0.4</x_min_distractors>
-      <y_max_distractors>0.347940741041</y_max_distractors>
-      <y_min_distractors>-0.364710420825</y_min_distractors>
-      <z_max_distractors>0.95</z_max_distractors>
-      <z_min_distractors>0.85</z_min_distractors>
+      <x_max_distractors>1.1</x_max_distractors>
+      <x_min_distractors>0.5</x_min_distractors>
+      <y_max_distractors>0.35</y_max_distractors>
+      <y_min_distractors>-0.35</y_min_distractors>
+      <z_max_distractors>0.76</z_max_distractors>
+      <z_min_distractors>0.76</z_min_distractors>
 
-      <z_increment_percentage>0.1</z_increment_percentage>
+      <z_increment_percentage>0.0</z_increment_percentage>
 
 
       <roll_max>0.0</roll_max>
@@ -139,15 +158,15 @@
       <yaw_max>0.0</yaw_max>
       <yaw_min>0.0</yaw_min>
 
-      <light_x_max>0.3</light_x_max>
-      <light_x_min>0.3</light_x_min>
-      <light_y_max>0.3</light_y_max>
-      <light_y_min>0.3</light_y_min>
+      <light_x_max>2.0</light_x_max>
+      <light_x_min>-2.0</light_x_min>
+      <light_y_max>1.5</light_y_max>
+      <light_y_min>-1.5</light_y_min>
       <light_z_max>2.0</light_z_max>
       <light_z_min>2.0</light_z_min>
 
-      <light_roll_max>0.0</light_roll_max>
-      <light_roll_min>0.0</light_roll_min>
+      <light_roll_max>0.3</light_roll_max>
+      <light_roll_min>-0.3</light_roll_min>
       <light_pitch_max>0.7</light_pitch_max>
       <light_pitch_min>-0.7</light_pitch_min>
       <light_yaw_max>0.0</light_yaw_max>

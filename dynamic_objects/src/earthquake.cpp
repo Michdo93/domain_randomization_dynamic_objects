@@ -170,8 +170,7 @@ namespace gazebo
     /// \brief A node use for ROS transport
     private: std::unique_ptr<ros::NodeHandle> rosNode;
 
-    /// \brief A ROS subscriber
-    private: ros::Subscriber rosSub;
+    rosQueueThread
     /// \brief A ROS callbackqueue that helps process messages
     private: ros::CallbackQueue rosQueue;
     /// \brief A thread the keeps running the rosQueue
