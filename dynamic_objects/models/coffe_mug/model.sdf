@@ -42,16 +42,11 @@
         <visual name='visual'>
           <geometry>
             <mesh>
-              <uri>model://coffe_mug/meshes/coffe_mug.stl</uri>
+              <uri>model://coffe_mug/meshes/coffee_mug.dae</uri>
               <scale>1 1 1</scale>
             </mesh>
           </geometry>
-          <material>
-            <script>
-              <uri>file://media/materials/scripts/gazebo.material</uri>
-              <name>Gazebo/Red</name>
-            </script>
-          </material>
+
         </visual>
         <velocity_decay>
           <linear>0.000000</linear>
