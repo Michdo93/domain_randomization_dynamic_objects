@@ -21,6 +21,8 @@
 #include "ignition/math/Pose3.hh"
 #include "ignition/math/Quaternion.hh"
 #include "ignition/math/Vector3.hh"
+#include "ignition/math/Color.hh"
+
 
 //#include <boost/random/beta_distribution.hpp>
 //#include <boost/random/mersenne_twister.hpp>
@@ -426,27 +428,27 @@ public:
                 !materialSDF->HasElement("diffuse")) {
               continue;
             }
-            gazebo::common::Color ambient = materialSDF->GetElement("ambient")
-                                                ->Get<gazebo::common::Color>();
-            gazebo::common::Color diffuse = materialSDF->GetElement("diffuse")
-                                                ->Get<gazebo::common::Color>();
+            ignition::math::Color ambient = materialSDF->GetElement("ambient")
+                                                ->Get<ignition::math::Color>();
+            ignition::math::Color diffuse = materialSDF->GetElement("diffuse")
+                                                ->Get<ignition::math::Color>();
 
-            r += ambient.r;
-            g += ambient.g;
-            b += ambient.b;
-            a += ambient.a;
+            r += ambient.R();
+            g += ambient.G();
+            b += ambient.B();
+            a += ambient.A();
 
-            r += diffuse.r;
-            g += diffuse.g;
-            b += diffuse.b;
-            a += diffuse.a;
+            r += diffuse.R();
+            g += diffuse.G();
+            b += diffuse.B();
+            a += diffuse.A();
             numVecs += 2;
           }
         }
       }
       if (numVecs == 0)
         numVecs = 1;
-      gazebo::common::Color color(r / numVecs, g / numVecs, b / numVecs,
+      ignition::math::Color color(r / numVecs, g / numVecs, b / numVecs,
                                   a / numVecs);
       this->lastKnownColors[model->GetId()] = color;
       this->modelIDToName[model->GetId()] = model->GetName();
@@ -505,7 +507,7 @@ public:
       // ROS_DEBUG("Model %s Found in World", model_name.c_str());
     }
 
-    gazebo::common::Color newColor(new_R, new_G, new_B, new_ALFA);
+    ignition::math::Color newColor(new_R, new_G, new_B, new_ALFA);
 
     gazebo::msgs::Color *colorMsg =
         new gazebo::msgs::Color(gazebo::msgs::Convert(newColor));
@@ -739,10 +741,10 @@ public:
     if (this->colour_randomiser_active == "yes") {
       gazebo::msgs::Set(
           msg.mutable_diffuse(),
-          common::Color(diffuse_R, diffuse_G, diffuse_B, diffuse_A));
+          ignition::math::Color(diffuse_R, diffuse_G, diffuse_B, diffuse_A));
       gazebo::msgs::Set(
           msg.mutable_specular(),
-          common::Color(specular_R, specular_G, specular_B, specular_A));
+          ignition::math::Color(specular_R, specular_G, specular_B, specular_A));
     } else {
       ROS_WARN("The Randomiser is Disconected, no changes in the lights will "
                "be made. Check the plugin input colour_randomiser_active");
@@ -811,7 +813,7 @@ protected:
   sdf::ElementPtr sdf;
   /// \brief Maps model IDs to colors
 private:
-  std::map<int, gazebo::common::Color> lastKnownColors;
+  std::map<int, ignition::math::Color> lastKnownColors;
   /// \brief Maps model IDs to ModelNames
 private:
   std::map<int, std::string> modelIDToName;
